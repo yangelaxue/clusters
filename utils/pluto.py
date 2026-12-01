@@ -217,7 +217,6 @@ class PlutoData:
             _const = 1.
 
         times = _const*get_times(self.Path)
-        print(times)
         if type(times)==np.float64:
             times = [times]
         if type(snapshots)==int:
