@@ -92,7 +92,8 @@ class PlutoData:
 
         self.bbox = get_bbox(self.Path)
         self.domain = get_domain(self.Path)
-        self.varNames = get_varNames(self.Path)
+        if len(self.hdf5Names)>0:
+            self.varNames = get_varNames(self.Path)
 
     def print_attr(self,):
 
@@ -216,6 +217,9 @@ class PlutoData:
             _const = 1.
 
         times = _const*get_times(self.Path)
+        print(times)
+        if type(times==np.float64):
+            times = [times]
         if type(snapshots)==int:
             times = times[snapshots]
         elif type(snapshots)==list:

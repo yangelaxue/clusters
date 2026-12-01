@@ -175,7 +175,7 @@ class Style:
                 # "cbar_cmap" : "Blues", #TODO
                 "symbol" : r"$|\nabla\times B|$",
             })
-        elif varName in {"xraySB","xray"}:
+        elif varName.lower() in {"xraySB","xray"}:
             kwargs.update({
                 "title" : "X-ray Surface Brightness",
                 "cmap" : "bone", #TODO
@@ -350,10 +350,15 @@ def plot_vars(vals,varNames,**kwargs):
                 vmin = -vmax
 
         cmap = varkwargs["cmap"]
-        if not kwargs["xticks"]:
-            im = ax.pcolormesh(val,cmap=cmap,vmin=vmin,vmax=vmax,norm=norm)
-        else:
+        # if not kwargs["xticks"]:
+        #     im = ax.pcolormesh(val,cmap=cmap,vmin=vmin,vmax=vmax,norm=norm)
+        # else:
+        #     im = ax.pcolormesh(x,y,val,cmap=cmap,vmin=vmin,vmax=vmax,norm=norm)
+        try:
             im = ax.pcolormesh(x,y,val,cmap=cmap,vmin=vmin,vmax=vmax,norm=norm)
+        except:
+            im = ax.pcolormesh(val,cmap=cmap,vmin=vmin,vmax=vmax,norm=norm)
+        # im = ax.pcolormesh(x,y,val,cmap=cmap,vmin=vmin,vmax=vmax,norm=norm)
         cbar = Style.get_cbar(im,fig,ax,**cbar_kwargs)
 
     return fig

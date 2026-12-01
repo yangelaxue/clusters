@@ -21,7 +21,7 @@ class CGS:
     me = 9.1093826e-28          # Electron mass
     amu = 1.66054e-24            # Atomic mass unit
     a0 = 5.29177210544e-9       # Bohr radius
-    sigmaT = 6.65               # Thomson cross section for an electron
+    sigmaT = 6.65e-25           # Thomson cross section for an electron
     e = 4.80320425e-10          # Elementary proton charge
     eV = 1.602176463158e-12     # Electron Volt in erg.
 
